@@ -15,6 +15,7 @@
         "la" = "ls -A";
         ".." = "cd ..";
         "nixc" = "cd /home/yamn/nixos-config";
+        "nixpkgs" = "cd /home/yamn/nixpkgs";
         "z" = "zeditor .";
         "sbrc" = "source ~/.bashrc";
         "cpwd" = "pwd | tr -d '\\n' | wl-copy";
