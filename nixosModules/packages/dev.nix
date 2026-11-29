@@ -65,6 +65,11 @@
       #
       savvycan
       pkgsUnstable.foxglove-studio
+      # nix
+      nixfmt
+      nixfmt-tree
+      nix-diff
+      nix-output-monitor
     ];
   };
 }

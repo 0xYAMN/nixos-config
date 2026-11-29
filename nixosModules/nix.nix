@@ -15,6 +15,11 @@
       ];
       nix.settings.auto-optimise-store = true;
 
+      programs.nh = {
+        enable = true;
+        flake = "/home/yamn/nixos-config";
+      };
+
       nix.gc = {
         automatic = true;
         dates = "daily";
