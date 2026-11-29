@@ -223,6 +223,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-webex": {
+      "locked": {
+        "lastModified": 1795906423,
+        "narHash": "sha256-jsayHPBMZATLeE+g926JlYxS6U9NMNhr6Iqu2jFbVHI=",
+        "owner": "0xYAMN",
+        "repo": "nixpkgs",
+        "rev": "4acff91bee4486469bfb1af292de050fa006742c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xYAMN",
+        "ref": "webex-prevent-selfupdate",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bootvine": "bootvine",
@@ -232,6 +248,7 @@
         "nix-matlab": "nix-matlab",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "nixpkgs-webex": "nixpkgs-webex",
         "spicetify-nix": "spicetify-nix"
       }
     },

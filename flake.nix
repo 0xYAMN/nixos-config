@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-webex.url = "github:0xYAMN/nixpkgs/webex-prevent-selfupdate";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -41,6 +42,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nixpkgs-webex,
       home-manager,
       catppuccin,
       spicetify-nix,
@@ -83,6 +85,10 @@
           specialArgs = {
             inherit catppuccin;
             pkgsUnstable = unstablePkgs "x86_64-linux";
+            pkgsWebex = import nixpkgs-webex {
+              system = "x86_64-linux";
+              config.allowUnfree = true;
+            };
           };
           modules = sharedModules host;
         };
