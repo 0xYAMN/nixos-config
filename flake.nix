@@ -2,12 +2,12 @@
   description = "my nixos config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-webex.url = "github:0xYAMN/nixpkgs/webex-prevent-selfupdate";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -22,7 +22,7 @@
     };
 
     nix-matlab = {
-      url = "github:0xYAMN/nix-matlab?ref=fix-new-naming-of-xorg-packages";
+      url = "github:0xYAMN/nix-matlab?ref=fixes-for-nixpkgs-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
