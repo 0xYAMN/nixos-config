@@ -44,14 +44,19 @@ in
       gh
       openssl
       nmap
+      traceroute
       arp-scan
       tcpdump
+      iperf3
+      ngrep
+      tcpflow
       mtr
       iw
       wavemon
       netcat-openbsd
       avahi
       socat
+      ethtool
     ];
   };
 }
