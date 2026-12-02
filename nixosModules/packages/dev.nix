@@ -59,6 +59,7 @@
       qwen-code
       opencode
       pkgsUnstable.deepseek-harness
+      ollama
       # Editors
       zed-editor
       pkgsUnstable.vscode
