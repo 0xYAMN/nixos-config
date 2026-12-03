@@ -47,6 +47,7 @@
   users.groups.plugdev = { };
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.segger-jlink.acceptLicense = true;
 
   # ── MATLAB ─────────
   environment.systemPackages = [

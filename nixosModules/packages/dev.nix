@@ -15,12 +15,37 @@
       stdenv.cc.cc.lib
       zlib
     ];
+    # J-Link: CLI tools only. Drop the bundled (insecure) Qt4 and every binary linking it.
+    nixpkgs.overlays = [
+      (final: prev: {
+        segger-jlink = prev.segger-jlink.overrideAttrs (old: {
+          buildInputs = [ ];
+          desktopItems = [ ];
+          postInstall = (old.postInstall or "") + ''
+            pushd $out/opt/SEGGER/JLink
+            for f in *Exe; do
+              if readelf -d "$f" | grep -q 'libQt'; then
+                echo "removing Qt-linked $f"
+                rm -f -- "$f"
+              fi
+            done
+            rm -rf ETC # JFlash-only data
+            popd
+            # aliases that pointed at removed binaries
+            find $out/bin -xtype l -print -delete
+            # the GUI gdb server is gone, point the plain name at the CLI one
+            ln -s ../opt/SEGGER/JLink/JLinkGDBServerCLExe $out/bin/JLinkGDBServer
+          '';
+        });
+      })
+    ];
     # USB access for MCUs, programmers and debug probes (ST-Link, CMSIS-DAP, FTDI, ...)
     services.udev.packages = with pkgs; [
       teensy-udev-rules
       platformio-core.udev
       openocd
       stlink
+      segger-jlink
     ];
     environment.systemPackages = with pkgs; [
       # Build Tools
@@ -42,6 +67,7 @@
       stm32cubemx
       openocd
       stlink
+      segger-jlink
       esptool
       usbutils
       # Python
