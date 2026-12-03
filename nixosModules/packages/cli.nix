@@ -5,19 +5,24 @@
   ...
 }:
 let
-  # 4.7.x dev
   wireshark-dev = pkgs.wireshark.overrideAttrs (old: rec {
-    version = "4.7.3";
+    version = "5.0.0";
     src = pkgs.fetchFromGitLab {
       owner = "wireshark";
       repo = "wireshark";
       rev = "v${version}";
-      hash = "sha256-4sFzM/jz9LmqkUoZThNvFDoOwpsUbONPOYyVQDE28mU=";
+      hash = "sha256-pEd+KOsxbu4/YmHMr3ohAYjh0Rzhe7/160LDf/+gxQ0=";
     };
   });
 in
 {
   config = lib.mkIf config.modules.packages.enable {
+    assertions = [
+      {
+        assertion = lib.versionOlder pkgs.wireshark.version wireshark-dev.version;
+        message = "nixpkgs wireshark is now ${pkgs.wireshark.version} (>= ${wireshark-dev.version}): remove the wireshark-dev override in nixosModules/packages/cli.nix and use pkgs.wireshark";
+      }
+    ];
     programs.wireshark.enable = true;
     programs.wireshark.package = wireshark-dev;
 
