@@ -32,6 +32,7 @@
 
     # Cursor theme — matches catppuccin macchiato/mauve setup
     home.pointerCursor = {
+      enable = true;
       package = pkgs.catppuccin-cursors.macchiatoMauve;
       name = "catppuccin-mocha-mauve-cursors";
       size = 24;
