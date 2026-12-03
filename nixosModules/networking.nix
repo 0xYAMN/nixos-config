@@ -40,6 +40,7 @@ in
     systemd.services.nix-daemon = {
       after = [ "warp-proxy-setup.service" ];
       environment.ALL_PROXY = "socks5h://127.0.0.1:${toString warpProxyPort}";
+      environment.NO_PROXY = "github.com,api.github.com,codeload.github.com,.githubusercontent.com";
     };
   };
 }
