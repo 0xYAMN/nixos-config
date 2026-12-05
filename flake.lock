@@ -177,11 +177,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795990335,
-        "narHash": "sha256-eYBAj8fzyf3A+gHFaw4Js/LShVcM2s1QHxshhx2+sgI=",
+        "lastModified": 1796493641,
+        "narHash": "sha256-H1nqQAnM6aDGgHs0yRuyTzYn/RGB1xmLA1agTKoZ8SM=",
         "owner": "0xYAMN",
         "repo": "nix-matlab",
-        "rev": "074dfdafd46fa393b51909a2ef4313a4a46c0823",
+        "rev": "1612e65617f4550fb88f8b36651c5ffae39ee99a",
         "type": "github"
       },
       "original": {
