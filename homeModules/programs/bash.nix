@@ -58,9 +58,10 @@
 
         # ros2 tab completion
         _ros2_argcomplete_maybe() {
-          command -v ros2 >/dev/null 2>&1 || return
-          complete -p ros2 >/dev/null 2>&1 && return
+          command -v ros2 >/dev/null 2>&1 || return 0
+          complete -p ros2 >/dev/null 2>&1 && return 0
           eval "$(register-python-argcomplete ros2 2>/dev/null)"
+          return 0
         }
         PROMPT_COMMAND="_ros2_argcomplete_maybe''${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
         # __set_prompt goes first so it sees the last command's exit status
