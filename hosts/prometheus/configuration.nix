@@ -1,7 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
+
+  # ── Kernel ────────────────────────────────────────────────────────────────
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # ── NixOS modules ─────────────────────────────────────────────────────────
   modules.audio.enable = true;
