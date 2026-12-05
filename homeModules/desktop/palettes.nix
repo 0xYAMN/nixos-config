@@ -11,6 +11,22 @@ let
       throw "${toString file} uses a colour role that the palette does not define"
     else
       out;
+
+  # Catppuccin flavours share their app wiring; only the colours differ
+  catppuccinApps = flavor: icons: {
+    catppuccin = {
+      inherit flavor icons;
+      accent = "mauve";
+    };
+    spicetify = {
+      theme = "catppuccin";
+      scheme = flavor;
+    };
+    cursor = {
+      package = "catppuccin-cursors.${flavor}Mauve";
+      name = "catppuccin-${flavor}-mauve-cursors";
+    };
+  };
 in
 {
   palettes = {
@@ -36,21 +52,82 @@ in
         sapphire = "74c7ec";
         blue = "89b4fa";
       };
-      apps = {
-        catppuccin = {
-          flavor = "mocha";
-          accent = "mauve";
-          icons = "macchiato";
-        };
-        spicetify = {
-          theme = "catppuccin";
-          scheme = "mocha";
-        };
-        cursor = {
-          package = "catppuccin-cursors.macchiatoMauve";
-          name = "catppuccin-mocha-mauve-cursors";
-        };
+      apps = catppuccinApps "mocha" "macchiato";
+    };
+
+    catppuccin-frappe = {
+      family = "catppuccin";
+      colors = {
+        base = "303446";
+        crust = "232634";
+        crustRgb = "35, 38, 52";
+        surface0 = "414559";
+        surface1 = "51576d";
+        surface2 = "626880";
+        overlay = "737994";
+        subtext = "a5adce";
+        text = "c6d0f5";
+        accent = "ca9ee6";
+        accentAlt = "babbf1";
+        red = "e78284";
+        peach = "ef9f76";
+        yellow = "e5c890";
+        green = "a6d189";
+        teal = "81c8be";
+        sapphire = "85c1dc";
+        blue = "8caaee";
       };
+      apps = catppuccinApps "frappe" "frappe";
+    };
+
+    catppuccin-macchiato = {
+      family = "catppuccin";
+      colors = {
+        base = "24273a";
+        crust = "181926";
+        crustRgb = "24, 25, 38";
+        surface0 = "363a4f";
+        surface1 = "494d64";
+        surface2 = "5b6078";
+        overlay = "6e738d";
+        subtext = "a5adcb";
+        text = "cad3f5";
+        accent = "c6a0f6";
+        accentAlt = "b7bdf8";
+        red = "ed8796";
+        peach = "f5a97f";
+        yellow = "eed49f";
+        green = "a6da95";
+        teal = "8bd5ca";
+        sapphire = "7dc4e4";
+        blue = "8aadf4";
+      };
+      apps = catppuccinApps "macchiato" "macchiato";
+    };
+
+    catppuccin-latte = {
+      family = "catppuccin";
+      colors = {
+        base = "eff1f5";
+        crust = "dce0e8";
+        crustRgb = "220, 224, 232";
+        surface0 = "ccd0da";
+        surface1 = "bcc0cc";
+        surface2 = "acb0be";
+        overlay = "9ca0b0";
+        subtext = "6c6f85";
+        text = "4c4f69";
+        accent = "8839ef";
+        accentAlt = "7287fd";
+        red = "d20f39";
+        peach = "fe640b";
+        yellow = "df8e1d";
+        green = "40a02b";
+        teal = "179299";
+        sapphire = "209fb5";
+        blue = "1e66f5";
+      };
+      apps = catppuccinApps "latte" "latte";
     };
 
     rose-pine = {
@@ -175,6 +252,39 @@ in
         cursor = {
           package = "rose-pine-cursor";
           name = "BreezeX-RosePineDawn-Linux";
+        };
+      };
+    };
+
+    duskfox = {
+      family = "nightfox";
+      colors = {
+        base = "232136";
+        crust = "191726";
+        crustRgb = "25, 23, 38";
+        surface0 = "2d2a45";
+        surface1 = "373354";
+        surface2 = "4b4673";
+        overlay = "6e6a86";
+        subtext = "817c9c";
+        text = "e0def4";
+        accent = "c4a7e7";
+        accentAlt = "ccb1ed";
+        red = "eb6f92";
+        peach = "ea9a97";
+        yellow = "f6c177";
+        green = "a3be8c";
+        teal = "9ccfd8";
+        sapphire = "65b1cd";
+        blue = "569fba";
+      };
+      apps = {
+        kitty = "Duskfox";
+        zed = {
+          extension = "nightfox";
+          theme = "Duskfox";
+          iconExtension = "catppuccin-icons";
+          icon = "Catppuccin Macchiato";
         };
       };
     };

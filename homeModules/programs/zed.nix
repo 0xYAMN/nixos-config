@@ -16,7 +16,9 @@ in
       flavor = cfg.apps.catppuccin.icons;
     };
 
-    programs.zed-editor.extensions = lib.optional (zedApp != null) zedApp.extension;
+    programs.zed-editor.extensions = lib.optionals (zedApp != null) (
+      [ zedApp.extension ] ++ lib.optional (zedApp ? iconExtension) zedApp.iconExtension
+    );
 
     programs.zed-editor.userSettings = {
       vim_mode = false;
