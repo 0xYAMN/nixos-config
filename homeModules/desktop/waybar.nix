@@ -4,6 +4,9 @@
   config,
   ...
 }:
+let
+  inherit (import ./palettes.nix) render;
+in
 {
   options.modules.waybar = {
     enable = lib.mkEnableOption "waybar status bar";
@@ -161,9 +164,11 @@
           if config.modules.waybar.outputs == [ ] then
             [ (commonBar // workspacesModule) ]
           else
-            map (o: commonBar // { output = o.output; } // workspacesModule) config.modules.waybar.outputs;
+            map (o: commonBar // { inherit (o) output; } // workspacesModule) config.modules.waybar.outputs;
 
-        style = builtins.readFile ./waybar.css;
+        style = render (
+          config.modules.theme.palette // { font = config.modules.theme.font.family; }
+        ) ./waybar.css;
       };
   };
 }

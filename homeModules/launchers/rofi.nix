@@ -4,6 +4,9 @@
   config,
   ...
 }:
+let
+  inherit (import ../desktop/palettes.nix) render;
+in
 {
   options.modules.rofi.enable = lib.mkEnableOption "rofi application launcher";
 
@@ -23,6 +26,8 @@
     '';
 
     # ── Rofi theme ──────────────────────────────────────────────────────────────
-    xdg.configFile."rofi/theme.rasi".source = ./rofi_theme.rasi;
+    xdg.configFile."rofi/theme.rasi".text = render (
+      config.modules.theme.palette // { font = config.modules.theme.font.family; }
+    ) ./rofi_theme.rasi;
   };
 }

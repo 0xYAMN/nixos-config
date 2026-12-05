@@ -25,8 +25,8 @@ hl.config({
     gaps_in    = 6,
     gaps_out   = 20,
     border_size = 3,
-    ["col.active_border"]   = "rgb(cba6f7)", -- mauve (catppuccin)
-    ["col.inactive_border"] = "rgb(585b70)", -- grey (catppuccin)
+    ["col.active_border"]   = "rgb(@@accent@@)",
+    ["col.inactive_border"] = "rgb(@@surface2@@)",
   },
   decoration = {
     rounding    = 4,

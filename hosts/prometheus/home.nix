@@ -6,6 +6,7 @@
 
   # ── Home-manager modules ───────────────────────────────────────────────────
   modules.theme.enable = true;
+  modules.theme.variant = "rose-pine-moon";
   modules.firefox.enable = true;
   modules.bash.enable = true;
   modules.claude.enable = true;

@@ -1,9 +1,22 @@
-{ lib, config, ... }: {
+{ lib, config, ... }:
+let
+  cfg = config.modules.theme;
+  isCatppuccin = cfg.family == "catppuccin";
+  zedApp = cfg.apps.zed or null;
+in
+{
   options.modules.zed.enable = lib.mkEnableOption "zed editor";
 
   config = lib.mkIf config.modules.zed.enable {
     programs.zed-editor.enable = true;
-    catppuccin.zed.enable = true;
+
+    catppuccin.zed.enable = isCatppuccin;
+    catppuccin.zed.icons = lib.mkIf isCatppuccin {
+      enable = true;
+      flavor = cfg.apps.catppuccin.icons;
+    };
+
+    programs.zed-editor.extensions = lib.optional (zedApp != null) zedApp.extension;
 
     programs.zed-editor.userSettings = {
       vim_mode = false;
@@ -21,6 +34,11 @@
       lsp.clangd.binary.arguments = [
         "--query-driver=/home/yamn/.platformio/packages/toolchain-*/bin/*,/nix/store/*/bin/*"
       ];
+    }
+    // lib.optionalAttrs (zedApp != null) {
+      theme = zedApp.theme;
+      # settings.json is merged, so the icon theme must be set explicitly
+      icon_theme = zedApp.icon;
     };
 
     programs.zed-editor.userKeymaps = [

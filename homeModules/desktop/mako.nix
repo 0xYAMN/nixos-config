@@ -1,9 +1,11 @@
 {
-  pkgs,
   lib,
   config,
   ...
 }:
+let
+  p = config.modules.theme.palette;
+in
 {
   options.modules.mako.enable = lib.mkEnableOption "mako notification daemon";
 
@@ -24,19 +26,18 @@
         max-icon-size = 48;
         icons = true;
 
-        # Catppuccin Macchiato / Mauve
-        font = "Hack Nerd Font 12";
-        background-color = "#24273a";
-        text-color = "#cad3f5";
-        border-color = "#c6a0f6";
+        font = "${config.modules.theme.font.family} 12";
+        background-color = "#${p.base}";
+        text-color = "#${p.text}";
+        border-color = "#${p.accent}";
       };
 
       extraConfig = ''
         [urgency=low]
-        border-color=#a6da95
+        border-color=#${p.green}
 
         [urgency=high]
-        border-color=#ed8796
+        border-color=#${p.red}
         default-timeout=5000
       '';
     };

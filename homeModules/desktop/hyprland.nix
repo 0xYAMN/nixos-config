@@ -4,6 +4,9 @@
   pkgs,
   ...
 }:
+let
+  inherit (import ./palettes.nix) render;
+in
 {
   options.modules.hyprland = {
     enable = lib.mkEnableOption "hyprland window manager";
@@ -102,7 +105,11 @@
             + "\n"
           );
         in
-        inputSection + monitorSection + workspaceSection + "\n" + builtins.readFile ./hyprland.lua;
+        inputSection
+        + monitorSection
+        + workspaceSection
+        + "\n"
+        + render config.modules.theme.palette ./hyprland.lua;
     };
   };
 }
