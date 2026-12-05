@@ -16,7 +16,6 @@
         ".." = "cd ..";
         "nixc" = "cd /home/yamn/nixos-config";
         "nixpkgs" = "cd /home/yamn/nixpkgs";
-        "z" = "zeditor .";
         "sbrc" = "source ~/.bashrc";
         "cpwd" = "pwd | tr -d '\\n' | wl-copy";
         "dev" = "cd /home/yamn/DEV";
@@ -31,6 +30,14 @@
           IFS= read -r -d \'\' cwd < "$tmp"
           [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
           command rm -f -- "$tmp"
+        }
+
+        # Open Zed in a folder
+        # Zed loads direnv environments itself
+        # so it doesnt depend on the terminals environment
+        z() {
+          [ $# -eq 0 ] && set -- .
+          zeditor "$@"
         }
 
         # Prompt: [exit] (nix) user@host path (branch*) $

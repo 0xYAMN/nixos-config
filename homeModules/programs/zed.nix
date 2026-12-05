@@ -10,6 +10,8 @@
 
       disable_ai = true;
 
+      load_direnv = "direct";
+
       # let nil fetch/archive flake inputs
       lsp.nil.initialization_options.nix.flake = {
         autoArchive = true;
