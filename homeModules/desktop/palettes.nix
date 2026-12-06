@@ -286,6 +286,10 @@ in
           iconExtension = "catppuccin-icons";
           icon = "Catppuccin Macchiato";
         };
+        cursor = {
+          package = "rose-pine-cursor";
+          name = "BreezeX-RosePine-Linux";
+        };
       };
     };
   };
