@@ -27,6 +27,9 @@ in
 
       load_direnv = "direct";
 
+      # use Zed's built-in keyboard picker for Open / Save As instead of the GTK/portal dialog
+      use_system_path_prompts = false;
+
       # let nil fetch/archive flake inputs
       lsp.nil.initialization_options.nix.flake = {
         autoArchive = true;
