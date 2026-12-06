@@ -19,6 +19,7 @@
   modules.bluetooth.enable = true;
   modules.bootvine.enable = true;
   modules.display.enable = true;
+  modules.kernel.latest = true;
   modules.networking.enable = true;
   modules.nix.enable = true;
   modules.virtualisation.enable = true;

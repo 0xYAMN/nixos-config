@@ -1,10 +1,7 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
-
-  # ── Kernel ────────────────────────────────────────────────────────────────
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # ── NixOS modules ─────────────────────────────────────────────────────────
   modules.audio.enable = true;
@@ -12,6 +9,7 @@
   modules.bootvine.enable = true;
   modules.can.enable = true;
   modules.display.enable = true;
+  modules.kernel.latest = true;
   modules.networking.enable = true;
   modules.nix.enable = true;
   modules.power.enable = true;

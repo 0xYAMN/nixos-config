@@ -17,7 +17,7 @@
 
       programs.nh = {
         enable = true;
-        flake = "/home/yamn/nixos-config";
+        flake = "${config.users.users.yamn.home}/nixos-config";
       };
 
       nix.gc = {
