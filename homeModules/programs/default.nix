@@ -8,6 +8,7 @@
     ./spotify.nix
     ./direnv.nix
     ./nixpkgs.nix
+    ./fastfetch.nix
     ./firefox.nix
     ./webex.nix
     ./claude.nix
