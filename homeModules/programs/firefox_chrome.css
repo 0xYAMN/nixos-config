@@ -1,0 +1,68 @@
+/* Firefox browser chrome, rendered from modules.theme.palette by firefox.nix.
+   Edit the colour placeholders here, not the rendered file.
+   Selectors follow the rose-pine Firefox theme, which is known to work. */
+
+:root {
+  --toolbar-bgcolor: #@@base@@ !important;
+  --toolbar-color: #@@text@@ !important;
+  --lwt-toolbarbutton-icon-fill: #@@sapphire@@ !important;
+  --lwt-tab-line-color: #@@accent@@ !important;
+  --toolbar-field-background-color: #@@surface0@@ !important;
+  --toolbar-field-focus-background-color: #@@surface1@@ !important;
+  --toolbar-field-color: #@@text@@ !important;
+  --toolbar-field-focus-color: #@@text@@ !important;
+  --urlbar-separator-color: transparent !important;
+  --autocomplete-popup-background: #@@base@@ !important;
+  --autocomplete-popup-color: #@@text@@ !important;
+  --default-arrowpanel-background: #@@base@@ !important;
+  --default-arrowpanel-color: #@@text@@ !important;
+  --panel-disabled-color: #@@overlay@@ !important;
+}
+
+/* Title bar, nav bar and tab strip share the base colour */
+#navigator-toolbox,
+#nav-bar,
+.titlebar-buttonbox-container,
+.tabbrowser-tab[first-visible-tab][last-visible-tab] {
+  background: #@@base@@ !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#urlbar-background {
+  background: #@@surface0@@ !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background {
+  background: transparent !important;
+  border: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background: #@@surface1@@ !important;
+  border: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-line {
+  background-color: #@@accent@@ !important;
+}
+
+.tab-text.tab-label {
+  color: #@@subtext@@ !important;
+}
+
+.tabbrowser-tab[selected] .tab-text.tab-label {
+  color: #@@text@@ !important;
+}
+
+.urlbar-icon,
+.urlbar-icon > image {
+  color: #@@subtext@@ !important;
+  fill: #@@subtext@@ !important;
+}
+
+.toolbarbutton-text {
+  color: #@@text@@ !important;
+}

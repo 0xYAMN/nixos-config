@@ -1,0 +1,14 @@
+/* Firefox about: pages (new tab, settings, add-ons), rendered from
+   modules.theme.palette by firefox.nix. Without this they stay in Firefox's
+   own light scheme while the browser chrome is dark. */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #@@base@@ !important;
+    --in-content-page-color: #@@text@@ !important;
+    --in-content-box-background: #@@surface0@@ !important;
+    --in-content-accent-color: #@@accent@@ !important;
+    --newtab-background-color: #@@base@@ !important;
+    --newtab-primary-text-color: #@@text@@ !important;
+  }
+}

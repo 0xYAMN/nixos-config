@@ -290,6 +290,9 @@ in
           package = "rose-pine-cursor";
           name = "BreezeX-RosePine-Linux";
         };
+        firefox = {
+          source = "palette";
+        };
       };
     };
   };
