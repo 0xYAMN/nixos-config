@@ -27,6 +27,9 @@ in
 
       load_direnv = "direct";
 
+      # try autoformat on save with lsp or formatter
+      format_on_save = "on";
+
       # use Zed's built-in keyboard picker for Open / Save As instead of the GTK/portal dialog
       use_system_path_prompts = false;
 
