@@ -20,6 +20,15 @@
   modules.virtualisation.enable = true;
   modules.packages.enable = true;
 
+  # ── Disk health monitoring ───────────────────────────────────────────────────────────
+  services.smartd = {
+    enable = true;
+    autodetect = true;
+    defaults.monitored = "-a -o on -S on";
+    notifications.wall.enable = true;
+    notifications.mail.enable = false;
+  };
+
   # ── Firewall ──────────────────────────────────────────────────────────────
   networking.firewall.allowedUDPPorts = [ 17224 ];
   networking.firewall.interfaces.wlp2s0.allowedTCPPorts = [ 8765 ];

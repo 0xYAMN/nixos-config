@@ -61,6 +61,7 @@ in
       avahi
       socat
       ethtool
+      nvme-cli
     ];
   };
 }
