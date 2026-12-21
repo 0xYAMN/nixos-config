@@ -11,7 +11,7 @@ let
       owner = "wireshark";
       repo = "wireshark";
       rev = "v${version}";
-      hash = "sha256-pEd+KOsxbu4/YmHMr3ohAYjh0Rzhe7/160LDf/+gxQ0=";
+      hash = "sha256-ho5bhOO64uE0C7wQuhX0tedfoBxnof8knuEmMMXy9C0=";
     };
   });
 in
