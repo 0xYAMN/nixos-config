@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -11,7 +11,24 @@
     modesetting.enable = true;
     open = false; # open kernel module only supports RTX 2000+
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+    # Linux 7.4 build fix, not yet in nixpkgs (NixOS/nixpkgs#607411).
+    # Patch: CachyOS/kernel-patches, 7.4/misc/nvidia-580xx.
+    package =
+      let
+        driver = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      in
+      # Fails on purpose once nixpkgs touches the driver, so this gets removed.
+      assert lib.assertMsg (driver.version == "580.196.07" && (driver.patches or [ ]) == [ ]) ''
+        nixpkgs changed nvidiaPackages.legacy_580 (now ${driver.version}).
+        Check whether it builds on Linux 7.4 without the local patch. If so, remove
+        this override in hosts/thoth/configuration.nix and nvidia-580-linux-7.4.patch.
+      '';
+      driver
+      // {
+        mod = driver.mod.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ./nvidia-580-linux-7.4.patch ];
+        });
+      };
   };
 
   # ── NixOS modules ─────────────────────────────────────────────────────────
