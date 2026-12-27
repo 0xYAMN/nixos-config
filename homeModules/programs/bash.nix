@@ -32,6 +32,12 @@
           command rm -f -- "$tmp"
         }
 
+        # Interactive disk usage
+        diskusageanalyse() {
+          [ $# -eq 0 ] && set -- /
+          dua -x i "$@"
+        }
+
         # Open Zed in a folder
         # Zed loads direnv environments itself
         # so it doesnt depend on the terminals environment

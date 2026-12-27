@@ -34,6 +34,7 @@ in
       curl
       htop
       btop
+      dua
       wget
       unzip
       ripgrep
