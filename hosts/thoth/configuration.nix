@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -30,6 +35,13 @@
         });
       };
   };
+
+  environment.sessionVariables.MOZ_DISABLE_RDD_SANDBOX = "1";
+
+  environment.systemPackages = with pkgs; [
+    nvtopPackages.nvidia
+    mission-center
+  ];
 
   # ── NixOS modules ─────────────────────────────────────────────────────────
   modules.audio.enable = true;

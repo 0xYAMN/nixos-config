@@ -8,6 +8,11 @@
   modules.theme.enable = true;
   modules.theme.variant = "catppuccin";
   modules.firefox.enable = true;
+  # GTX 1080 video decoding. It has no AV1 decoder
+  programs.firefox.profiles.default.settings = {
+    "media.hardware-video-decoding.force-enabled" = true;
+    "media.av1.enabled" = false;
+  };
   modules.bash.enable = true;
   modules.hyprland.enable = true;
   modules.hyprland.naturalScroll = false;
