@@ -54,6 +54,7 @@
   modules.virtualisation.enable = true;
   modules.packages.enable = true;
   modules.packages.games.enable = true;
+  services.ut161e-scpi.enable = true;
 
   # ── Home-manager user ─────────────────────────────────────────────────────
   home-manager.users.yamn = import ./home.nix;

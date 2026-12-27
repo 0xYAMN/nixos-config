@@ -35,6 +35,11 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    ut161e-scpi = {
+      url = "github:0xYAMN/ut161e-scpi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -49,6 +54,7 @@
       nix-matlab,
       git-hooks,
       bootvine,
+      ut161e-scpi,
       ...
     }:
     let
@@ -64,6 +70,7 @@
         ./nixosModules/default.nix
         { networking.hostName = host; }
         bootvine.nixosModules.default
+        ut161e-scpi.nixosModules.default
         home-manager.nixosModules.home-manager
         { nixpkgs.overlays = [ nix-matlab.overlay ]; }
         {

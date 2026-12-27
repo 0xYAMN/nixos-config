@@ -19,6 +19,7 @@
   modules.power.platformProfile.ac = "performance";
   modules.virtualisation.enable = true;
   modules.packages.enable = true;
+  services.ut161e-scpi.enable = true;
 
   # ── Disk health monitoring ───────────────────────────────────────────────────────────
   services.smartd = {

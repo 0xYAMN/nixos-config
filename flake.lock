@@ -266,7 +266,8 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixpkgs-webex": "nixpkgs-webex",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "ut161e-scpi": "ut161e-scpi"
       }
     },
     "rust-overlay": {
@@ -323,6 +324,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "ut161e-scpi": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798410465,
+        "narHash": "sha256-quVejL02cCGMdLBMWVBJ1bNVTrqTBa9RgcvD/2/6TAg=",
+        "owner": "0xYAMN",
+        "repo": "ut161e-scpi",
+        "rev": "db30b668d1f96b86dfff9b94d637783a0507cb35",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xYAMN",
+        "repo": "ut161e-scpi",
         "type": "github"
       }
     }
