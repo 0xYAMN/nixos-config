@@ -334,11 +334,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798410465,
-        "narHash": "sha256-quVejL02cCGMdLBMWVBJ1bNVTrqTBa9RgcvD/2/6TAg=",
+        "lastModified": 1798411427,
+        "narHash": "sha256-XLrI0B4WtaRKP+i+2wCYXQXBzSNxYGN1dpbhICUuQAU=",
         "owner": "0xYAMN",
         "repo": "ut161e-scpi",
-        "rev": "db30b668d1f96b86dfff9b94d637783a0507cb35",
+        "rev": "606813c6dc2650eacd8627baf9e35fcd0281428a",
         "type": "github"
       },
       "original": {
